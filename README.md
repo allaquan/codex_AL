@@ -31,7 +31,7 @@ python cluster/scan.py collect examples/scan_1d.json
 python cluster/plot.py results/<config-hash>/results.npz
 ```
 
-`plan` prints the exact hash and index range. The `results.npz` array has shape `[alpha, sigma, realization, model]` for `samples` and `[alpha, sigma, model]` for `means`. Outputs are excluded from Git; transfer them separately from the cluster if needed.
+`plan` prints the exact hash and index range. The `results.npz` array has shape `[alpha, sigma, realization, model]` for `samples` and `[alpha, sigma, model]` for `means`. Scan checkpoints and generated arrays are excluded from Git; transfer them separately from the cluster if needed. Study reports are indexed in [results/](results/README.md).
 
 ## Cluster
 
