@@ -92,4 +92,22 @@ The following single-core probes used `alpha=1, sigma=12` in 1D or `alpha=1.09, 
 
 `*` The 80x80 and 100x100 estimates were **not measured**. Runtime uses the measured 50x50 cost scaled by the cube of site count; memory uses the square of site count. Projected error assumes 40 realizations and the same relative realization variance as the 50x50, 64-site probe. Actual errors could differ, especially for the site-factor model. The memory projection is for the simple iid probe; the full correlated-site scan stores extra matrices and can exceed the default 8 GB at large sizes.
 
-Finite-size changes were still large: from 1D 200 to 500, P changed -38.1% (iid) and -4.6% (`site_ell0`); from 500 to 1000 it changed -27.7% and -1.2%. From 2D 40x40 to 50x50, P changed -36.8% and -18.6%. PR/N in iid 2D changed only +0.79% from 40x40 to 50x50, while `site_ell0` PR/N changed -18.2%. No finite-size error is claimed for 80x80 or 100x100 without calculations at those sizes.
+Finite-size changes were still large: from 1D 200 to 500, P changed -38.1% (iid) and -4.6% (`site_ell0`); from 500 to 1000 it changed -27.7% and -1.2%. From 2D 40x40 to 50x50, P changed -36.8% and -18.6%. PR/N in iid 2D changed only +0.79% from 40x40 to 50x50, while `site_ell0` PR/N changed -18.2%. No finite-size error is claimed for the `sigma>0` models at 80x80 or 100x100 without calculations at those sizes.
+
+## Uniform hopping with no bond disorder: size comparison
+
+This separate reference sets `W=30`, `gamma=10`, `J=0`, and **`sigma=0`**. Onsite disorder remains. It uses 16 matched onsite draws at every size, 240 log-spaced times from `10^5` to `10^10`, all starting sites in 1D, and 64 evenly spaced starting sites in 2D. PR is the mean unnormalized eigenstate participation ratio. Relative changes compare each row with the preceding size in the same dimension.
+
+| Dimension | Size | Retained P | P change | Mean PR | PR change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1D | 128 | 0.43867 | — | 3.711 | — |
+| 1D | 200 | 0.43833 | -0.08% | 3.755 | +1.18% |
+| 1D | 500 | 0.44038 | +0.47% | 3.776 | +0.55% |
+| 1D | 1000 | 0.44183 | +0.33% | 3.776 | 0.00% |
+| 2D | 20x20 | 0.43637 | — | 3.782 | — |
+| 2D | 30x30 | 0.44742 | +2.53% | 3.771 | -0.27% |
+| 2D | 50x50 | 0.44339 | -0.90% | 3.790 | +0.51% |
+| 2D | 80x80 | 0.44080 | -0.58% | 3.791 | +0.02% |
+| 2D | 100x100 | 0.43555 | -1.19% | 3.792 | +0.03% |
+
+Directly comparing 20x20 with 50x50 gives **+1.61% in P** and **+0.23% in PR**. The paired 95% uncertainty for that P difference is about ±2.82 percentage points, so the observed means are close but do not firmly establish a less-than-3% size difference. At `sigma=0`, the hopping has no distance dependence; the 2D shape affects this calculation through the number and selection of sites. The 80x80 and 100x100 reference values used the exact rank-one eigenproblem, validated against dense diagonalization through 50x50 (PR agreement to numerical precision; P difference below `10^-6`). These small size differences apply to this zero-bond-disorder reference, not to the `sigma>0` models above.
