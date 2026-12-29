@@ -13,10 +13,10 @@
     {"name": "site_ell05", "q": 1.0, "ell": 0.5},
     {"name": "site_ell1", "q": 1.0, "ell": 1.0}
   ],
-  "realizations": 3,
+  "realizations": 40,
   "seed": 28421,
-  "starting_sites": 64,
+  "starting_sites": "all",
   "time_log10_min": 5,
   "time_log10_max": 10,
-  "time_count": 120
+  "time_count": 240
 }

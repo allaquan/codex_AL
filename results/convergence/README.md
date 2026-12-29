@@ -35,7 +35,7 @@ Run on `login02` with one BLAS thread. These are exploratory measurements at sel
 
 At the requested sizes, adding 960 time samples raised the per-draw elapsed time to 0.070 s (1D iid), 0.068 s (1D site_ell0), 0.749 s (2D iid), and 0.729 s (2D site_ell0). The eigensolver portion alone averaged 0.004 s for 1D 128 and about 0.31 s for 2D 30x30.
 
-One full point from each actual example config was also run with one thread: 1D index 37 (`alpha=1`, `sigma=12`, 16 realizations, 6 models, 128 times) took **1.11 s** and 40 MB maximum resident memory. 2D index 29 (`alpha=1.09`, `sigma=10.91`, 3 realizations, 4 models, 120 times) took **4.74 s** and 136 MB maximum resident memory. The 2D example includes the correlated-site models omitted from the size sweep.
+One full point from each original example config was also run with one thread: 1D index 37 (`alpha=1`, `sigma=12`, 16 realizations, 6 models, 128 times) took **1.11 s** and 40 MB maximum resident memory. 2D index 29 (`alpha=1.09`, `sigma=10.91`, 3 realizations, 4 models, 120 times) took **4.74 s** and 136 MB maximum resident memory. The 2D example includes the correlated-site models omitted from the size sweep. The example configs were subsequently raised to the 3% sampling settings described below.
 
 ## Parameter checks at requested sizes
 
@@ -70,3 +70,26 @@ The 2D site selection uses the scan's deterministic evenly spaced indices. Its e
 - **Size:** The requested sizes are not converged to 1% for P across the tested size steps. From 128 to 256 sites in 1D, P changed by -31.8% (iid) or -2.6% (site_ell0). From 30x30 to 40x40 in 2D, P changed by -43.0% (iid) or -13.5% (site_ell0). For iid 2D, PR/N was comparatively stable (+0.83% from 30x30 to 40x40), while site_ell0 PR/N changed -22.1%. A decreasing raw P for an extended state is expected and should be interpreted as finite-size scaling rather than a numerical failure.
 
 These results cover two disorder models at one `(alpha, sigma)` point per dimension. They do not certify the full grid or the correlated `ell>0` models. Login-node timings are indicative only; compute-node speed and shared-node load can differ.
+
+## Follow-up: 3% sampling check
+
+At the same representative points, the updated example settings use **40 realizations and 240 log-spaced time samples**. The 1D example uses all 128 starting sites; the 2D example uses all 900. A full point with all models took **3.10 s** in 1D and **73.46 s** in 2D on this login node. Maximum resident memory was about 42 MB and 145 MB, respectively.
+
+For retained-site probability, approximate 95% confidence half-widths from the 40 realization samples were **1.84–2.26%** across all six 1D models and **0.71–1.64%** across all four 2D models. For PR/N, separate probes of iid and `site_ell0` gave half-widths below 1.8% at the requested sizes. At 2D 30x30, 240 versus 960 time samples differed by -0.57% (iid) and +0.03% (`site_ell0`) with 256 starting sites; paired 95% intervals for those differences stayed within 3%. Using all sites removes starting-site sampling error. These checks concern sampling at the selected points; physical size trends remain as described above.
+
+## Requested size and cost comparison
+
+The following single-core probes used `alpha=1, sigma=12` in 1D or `alpha=1.09, sigma=10.91` in 2D, 240 time samples, and iid or `site_ell0`. The 1D probes averaged all sites. The 2D 50x50 probe averaged 64 sites. Error columns are approximate 95% half-widths **as a percentage of the ensemble mean** from the listed realization count, not errors relative to an infinite lattice. Runtime is per realization and model, including diagonalization and return probability.
+
+| Size | Draws/model | P error: iid / site | PR/N error: iid / site | Time/draw: iid / site | Peak memory |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1D 200 | 16 | 2.62% / 2.17% | 1.82% / 1.84% | 0.03 / 0.03 s | 42 MB |
+| 1D 500 | 16 | 2.84% / 2.24% | 1.26% / 1.84% | 0.14 / 0.14 s | 60 MB |
+| 1D 1000 | 16 | 2.16% / 1.38% | 1.34% / 1.46% | 0.63 / 0.62 s | 123 MB |
+| 2D 50x50 | 8 | 1.81% / 8.43% | 0.15% / 1.06% | 6.30 / 6.18 s | 457 MB (iid) |
+| 2D 80x80 | projected | ~0.8% / ~3.8%* | ~0.07% / ~0.47%* | ~106 s | ~3 GB* |
+| 2D 100x100 | projected | ~0.8% / ~3.8%* | ~0.07% / ~0.47%* | ~403 s | ~7.3 GB* |
+
+`*` The 80x80 and 100x100 estimates were **not measured**. Runtime uses the measured 50x50 cost scaled by the cube of site count; memory uses the square of site count. Projected error assumes 40 realizations and the same relative realization variance as the 50x50, 64-site probe. Actual errors could differ, especially for the site-factor model. The memory projection is for the simple iid probe; the full correlated-site scan stores extra matrices and can exceed the default 8 GB at large sizes.
+
+Finite-size changes were still large: from 1D 200 to 500, P changed -38.1% (iid) and -4.6% (`site_ell0`); from 500 to 1000 it changed -27.7% and -1.2%. From 2D 40x40 to 50x50, P changed -36.8% and -18.6%. PR/N in iid 2D changed only +0.79% from 40x40 to 50x50, while `site_ell0` PR/N changed -18.2%. No finite-size error is claimed for 80x80 or 100x100 without calculations at those sizes.
