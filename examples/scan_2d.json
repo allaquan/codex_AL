@@ -1,0 +1,22 @@
+{
+  "dimension": 2,
+  "size": 30,
+  "W": 30.0,
+  "gamma": 10.0,
+  "J": 0.0,
+  "sigma_u": 0.1,
+  "alphas": [0.0, 0.55, 1.09, 1.64, 2.18, 2.73, 3.0],
+  "sigmas": [0.0, 2.18, 4.36, 6.55, 8.73, 10.91, 13.09, 15.27, 17.45, 19.64, 21.82, 24.0],
+  "models": [
+    {"name": "iid", "q": 0.0, "ell": 0.0},
+    {"name": "site_ell0", "q": 1.0, "ell": 0.0},
+    {"name": "site_ell05", "q": 1.0, "ell": 0.5},
+    {"name": "site_ell1", "q": 1.0, "ell": 1.0}
+  ],
+  "realizations": 3,
+  "seed": 28421,
+  "starting_sites": 64,
+  "time_log10_min": 5,
+  "time_log10_max": 10,
+  "time_count": 120
+}

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.pytest_cache/
+.mypy_cache/
+results/
+*.npz
+*.npy
+*.png
+*.pdf
+*.log
+slurm-*.out
+slurm-*.err
