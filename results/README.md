@@ -8,6 +8,7 @@ Use one subfolder per study so a reader can find the report and the measurements
 | [uncorrelated_400/](uncorrelated_400/README.md) | Six-setting 400-point Sockeye scan and job record. |
 | [correlated_100/](correlated_100/README.md) | Eight-setting correlated-disorder Sockeye scan. |
 | [correlated_disorder_2026_12_29/](correlated_disorder_2026_12_29/README.md) | Full collected correlated data, residuals, and figures. |
+| [uncorrelated_disorder_2026_12_29/](uncorrelated_disorder_2026_12_29/README.md) | Full collected uncorrelated data and figures. |
 
 Key result: At `W=30, gamma=10, sigma=0`, 2D 20×20 → 50×50 changes retained probability by +1.61% and mean PR by +0.23% (16 draws; P difference has ±2.82 percentage points of 95% uncertainty).
 
