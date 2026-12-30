@@ -30,7 +30,7 @@ At `ell=0`, the `u_i` are independent. With `c_ij=exp(-r_ij/ell)` for positive `
 {\sqrt{2\sigma_u^2(1+c_{ij})+\sigma_u^4(1+c_{ij}^2)}}.
 \]
 
-At `q=0`, bonds are independent. At `q=1, ell=0`, site errors are independent but bonds sharing an endpoint are correlated. For `0<q<1`, both physical noise sources contribute. `ell` is measured in lattice spacings.
+At `q=0`, bonds are independent. At `q=1, ell=0`, site errors are independent but bonds sharing an endpoint are correlated. For `0<q<1`, both physical noise sources contribute. `ell` is measured in lattice spacings. The eight correlated scans compare `ell=0,1,2,5` at `q=1`, `sigma_u=0.1`, `W=30`, `gamma=10`, and `J=0`.
 
 In 1D, `r_ij=min(|i-j|,N-|i-j|)` on a periodic ring. In 2D, `r_ij` is Euclidean distance on an open square lattice. The random term has RMS `sigma/r^alpha`; `sigma` is the RMS disorder at nearest-neighbor distance. The uniform `-gamma` does **not** decay with distance in these comparisons.
 
@@ -40,4 +40,4 @@ For each Hamiltonian and starting site `s`, the measured quantity is
 P_s(t)=|\langle s|e^{-iHt}|s\rangle|^2.
 \]
 
-The grid runner averages `P_s(t)` over the configured starting sites, the logarithmically spaced time samples from `10^time_log10_min` to `10^time_log10_max`, and independent Hamiltonian realizations. It saves individual realization averages as well as the final mean. This is a finite time-window average, not an analytic infinite-time limit. The older example configs use `10^5` to `10^10`; the six uncorrelated 400-point scans use `10^6` to `10^10`, all in units `hbar=1`.
+The grid runner averages `P_s(t)` over the configured starting sites, the logarithmically spaced time samples from `10^time_log10_min` to `10^time_log10_max`, and independent Hamiltonian realizations. It saves individual realization averages as well as the final mean. This is a finite time-window average, not an analytic infinite-time limit. The older example configs use `10^5` to `10^10`; the six uncorrelated and eight correlated scans use 240 samples from `10^6` to `10^10`, all in units `hbar=1`.

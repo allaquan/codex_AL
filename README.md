@@ -39,6 +39,8 @@ See [docs/CLUSTER.md](docs/CLUSTER.md) for a Slurm example. The scan is split by
 
 The [uncorrelated 400-point workflow](examples/uncorrelated_400/README.md) runs six 1D/2D settings in sequence for each array index on Sockeye.
 
+The [correlated 100-task workflow](examples/correlated_100/README.md) runs four grid points per array task across eight 1D/2D site-factor settings.
+
 ## Reproducing earlier figures
 
 The `legacy/` scripts are the original figure-specific calculations from this workspace. They retain their original constants and output filenames. The `notebooks/` directory contains the original ED notebooks and the newer 1D/2D disorder sweeps, with saved outputs cleared for version control. The new `cluster/scan.py` is intended for the next parameter grid; it does not silently modify those earlier scripts.

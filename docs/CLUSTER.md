@@ -33,3 +33,7 @@ Each config's canonical JSON content is hashed into its result directory. Changi
 ## Sockeye six-scan array
 
 The [uncorrelated 400-point configs](../examples/uncorrelated_400/README.md) run six parameter settings in sequence for every array index. Submit from a checkout in `/scratch` with `bash cluster/submit_uncorrelated_400.sh`. The array has no concurrency cap; Slurm schedules as many one-core tasks as it can. Each task has a six-hour limit and saves one atomic result per setting, plus partial checkpoints every five realizations. The collector runs after all 400 indices succeed.
+
+## Sockeye correlated array
+
+The [correlated configs](../examples/correlated_100/README.md) cover eight `q=1` site-factor settings. Submit from the `/scratch` checkout with `bash cluster/submit_correlated_100.sh`. Array indices `0..99` each run four consecutive grid points across all eight settings; each array task has a six-hour total limit, one core, 2 GiB memory, and no concurrency cap. A collector runs after all 100 tasks succeed.
