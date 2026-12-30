@@ -40,4 +40,4 @@ For each Hamiltonian and starting site `s`, the measured quantity is
 P_s(t)=|\langle s|e^{-iHt}|s\rangle|^2.
 \]
 
-The grid runner averages `P_s(t)` over the configured starting sites, the logarithmically spaced time samples from `10^time_log10_min` to `10^time_log10_max`, and independent Hamiltonian realizations. It saves individual realization averages as well as the final mean. This is a finite time-window average, not an analytic infinite-time limit. The example configs use the previous `10^5` to `10^10` window and units `hbar=1`.
+The grid runner averages `P_s(t)` over the configured starting sites, the logarithmically spaced time samples from `10^time_log10_min` to `10^time_log10_max`, and independent Hamiltonian realizations. It saves individual realization averages as well as the final mean. This is a finite time-window average, not an analytic infinite-time limit. The older example configs use `10^5` to `10^10`; the six uncorrelated 400-point scans use `10^6` to `10^10`, all in units `hbar=1`.

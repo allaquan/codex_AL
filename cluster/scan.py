@@ -30,6 +30,8 @@ def load_config(path: Path) -> tuple[dict, str]:
         raise ValueError("size must be >=2 and realizations must be >=1")
     if int(config["time_count"]) < 2 or config["time_log10_min"] >= config["time_log10_max"]:
         raise ValueError("time grid needs >=2 points and min < max")
+    if int(config.get("checkpoint_every", 0)) < 0:
+        raise ValueError("checkpoint_every must be nonnegative")
     if not config["alphas"] or not config["sigmas"] or not config["models"]:
         raise ValueError("alphas, sigmas, and models must be nonempty")
     if any(a < 0 for a in config["alphas"]) or any(s < 0 for s in config["sigmas"]):
@@ -94,6 +96,9 @@ def run_point(config: dict, digest: str, index: int, output: Path,
     target = point_dir / f"p{index:06d}.npz"
     if target.exists() and not overwrite:
         return target
+    partial = point_dir / f"p{index:06d}.partial.npz"
+    if overwrite:
+        partial.unlink(missing_ok=True)
 
     ai, si = divmod(index, n_sigma)
     alpha = float(config["alphas"][ai])
@@ -103,12 +108,24 @@ def run_point(config: dict, digest: str, index: int, output: Path,
     times = np.logspace(config["time_log10_min"], config["time_log10_max"],
                         int(config["time_count"]))
     models = config["models"]
+    n_reps = int(config["realizations"])
+    checkpoint_every = int(config.get("checkpoint_every", 0))
+    samples = np.empty((n_reps, len(models)))
+    start_rep = 0
+    if partial.exists():
+        with np.load(partial, allow_pickle=False) as saved:
+            start_rep = int(saved["completed_reps"])
+            previous = saved["samples"]
+            if (str(saved["config_hash"]) != digest or int(saved["index"]) != index
+                    or not 0 < start_rep <= n_reps
+                    or previous.shape != (start_rep, len(models))):
+                raise ValueError(f"Mismatched partial point file: {partial}")
+            samples[:start_rep] = previous
     length_values = sorted({float(m["ell"]) for m in models if m["q"] > 0 and m["ell"] > 0})
     with threadpool_limits(limits=1):
         factors = {ell: np.linalg.cholesky(np.exp(-distance / ell)) for ell in length_values}
         pair_corr = {ell: np.exp(-pair_r / ell) for ell in length_values}
-        samples = np.empty((int(config["realizations"]), len(models)))
-        for rep in range(len(samples)):
+        for rep in range(start_rep, n_reps):
             # Matched random numbers across all models and grid points.
             rng = np.random.default_rng(np.random.SeedSequence([int(config["seed"]), rep]))
             onsite = rng.uniform(-config["W"] / 2, config["W"] / 2, n)
@@ -128,12 +145,21 @@ def run_point(config: dict, digest: str, index: int, output: Path,
                     eta = eta + np.sin(np.pi * q / 2) * eta_by_ell[float(model["ell"])]
                 hopping = -config["gamma"] - config["J"] / pair_r**alpha + sigma * eta / pair_r**alpha
                 samples[rep, mi] = return_probability(hopping, onsite, upper, starts, times)
+            if checkpoint_every and ((rep + 1) % checkpoint_every == 0 or rep + 1 == n_reps):
+                temp_partial = point_dir / f".{partial.name}.{os.getpid()}.tmp.npz"
+                try:
+                    np.savez_compressed(temp_partial, samples=samples[:rep + 1],
+                                        completed_reps=rep + 1, index=index, config_hash=digest)
+                    os.replace(temp_partial, partial)
+                finally:
+                    temp_partial.unlink(missing_ok=True)
 
     temp = point_dir / f".{target.name}.{os.getpid()}.tmp.npz"
     try:
         np.savez_compressed(temp, samples=samples, alpha=alpha, sigma=sigma,
                             index=index, config_hash=digest)
         os.replace(temp, target)
+        partial.unlink(missing_ok=True)
     finally:
         temp.unlink(missing_ok=True)
     return target

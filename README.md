@@ -37,6 +37,8 @@ python cluster/plot.py results/<config-hash>/results.npz
 
 See [docs/CLUSTER.md](docs/CLUSTER.md) for a Slurm example. The scan is split by `(alpha, sigma)` grid point, so each array task is independent and can be resumed. Start with a small grid and verify resource use before submitting the full 2D scan. The included 2D example has `N=30²=900` and requires dense diagonalization for every realization and model.
 
+The [uncorrelated 400-point workflow](examples/uncorrelated_400/README.md) runs six 1D/2D settings in sequence for each array index on Sockeye.
+
 ## Reproducing earlier figures
 
 The `legacy/` scripts are the original figure-specific calculations from this workspace. They retain their original constants and output filenames. The `notebooks/` directory contains the original ED notebooks and the newer 1D/2D disorder sweeps, with saved outputs cleared for version control. The new `cluster/scan.py` is intended for the next parameter grid; it does not silently modify those earlier scripts.

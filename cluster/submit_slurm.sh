@@ -20,12 +20,12 @@ PY
 )
 mkdir -p "$output/$digest/slurm"
 export SCAN_CONFIG="$config" SCAN_OUTPUT="$output"
-job_id="$(sbatch --parsable --array="0-$((points-1))%${SCAN_CONCURRENCY:-32}" \
-  --cpus-per-task=1 --mem="${SCAN_MEMORY:-8G}" --time="${SCAN_TIME:-24:00:00}" \
+job_id="$(sbatch --parsable --array="0-$((points-1))" \
+  --nodes=1 --cpus-per-task=1 --mem="${SCAN_MEMORY:-8G}" --time="${SCAN_TIME:-24:00:00}" \
   --output="$output/$digest/slurm/%A_%a.out" \
   "$repo_root/cluster/slurm_task.sh")"
 collector_id="$(sbatch --parsable --dependency="afterok:$job_id" \
-  --cpus-per-task=1 --mem=2G --time=00:30:00 \
+  --nodes=1 --cpus-per-task=1 --mem=2G --time=00:30:00 \
   --output="$output/$digest/slurm/collect_%j.out" \
   "$repo_root/cluster/slurm_collect.sh")"
 echo "array_job=$job_id collector_job=$collector_id points=$points results=$output/$digest"
