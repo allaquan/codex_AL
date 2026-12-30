@@ -103,7 +103,7 @@ def run_case(config: dict, digest: str, root: Path, dimension: int, size: int,
     representative = rep == config["representative_realization"]
     stride = int(config["representative_time_stride"])
     spatial_times = times[::stride] if representative else np.empty(0)
-    rows = (np.arange(len(onsite)) if dimension == 2 and size == config["sizes_2d"][1] else
+    rows = (np.arange(len(onsite)) if dimension == 2 and config.get("full_spatial_2d", False) else
             np.arange(max(0, i0 - int(config["spatial_crop_half_width"])),
                       min(len(onsite), i0 + int(config["spatial_crop_half_width"]) + 1)))
     survival = np.empty(len(times))

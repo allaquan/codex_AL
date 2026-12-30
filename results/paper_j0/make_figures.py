@@ -87,6 +87,17 @@ def half_decay(times: np.ndarray, values: np.ndarray) -> float:
     return float(np.interp(0.5, values[i - 1:i + 1][::-1], times[i - 1:i + 1][::-1]))
 
 
+def smoothed_mean(samples: np.ndarray, width: int) -> np.ndarray:
+    mean = samples.mean(axis=0)
+    if width <= 1:
+        return mean
+    if width % 2 != 1:
+        raise ValueError("plot_smoothing_points must be odd")
+    half = width // 2
+    padded = np.pad(mean, (half, half), mode="edge")
+    return np.convolve(padded, np.ones(width) / width, mode="valid")
+
+
 def plot_fidelity(config: dict, data: dict, folder: Path) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True, layout="constrained")
     for ax, dimension in zip(axes, (1, 2)):
@@ -120,7 +131,7 @@ def plot_curves(config: dict, data: dict, folder: Path, number: int) -> None:
             for size in config[f"sizes_{dimension}d"]:
                 samples = data[f"{variable}_{dimension}d_{size}_{model}"]
                 label = f"N={size if dimension == 1 else f'{size}²'}"
-                ax.plot(times, samples.mean(axis=0), label=label)
+                ax.plot(times, smoothed_mean(samples, int(config.get("plot_smoothing_points", 1))), label=label)
             ax.set(xscale="log", xlim=ranges[dimension, model],
                    xlabel="t/t₀", title=f"{dimension}D {'isotropic' if model == 'isotropic' else 'off-diagonal disorder'}")
             if number == 2:
@@ -139,6 +150,18 @@ def plot_spatial(config: dict, data: dict, folder: Path, dimension: int) -> None
     representative_size = sizes[-1]
     fig, axes = plt.subplots(2, 3, figsize=(12, 7), layout="constrained")
     image = None
+    active_centers = {}
+    if dimension == 2 and config.get("spatial_window_strategy") == "max_late_secondary_weight":
+        for size in sizes[1:]:
+            label = f"2d_{size}_isotropic"
+            rows = data[f"spatial_rows_{label}"]
+            spatial = data[f"spatial_{label}"]
+            times = data[f"spatial_times_{label}"]
+            if len(rows) != size * size:
+                raise ValueError("Active-window plot requires full 2D spatial data")
+            late = spatial[:, times >= 100].mean(axis=1).astype(float)
+            late[int(data[f"initial_site_{label}"])] = 0
+            active_centers[size] = int(np.argmax(late))
     for row, model in enumerate(("isotropic", "random")):
         label = f"{dimension}d_{representative_size}_{model}"
         profile = data[f"eigenstate_probability_{label}"]
@@ -151,7 +174,7 @@ def plot_spatial(config: dict, data: dict, folder: Path, dimension: int) -> None
             spatial = data[f"spatial_{label}"]
             times = data[f"spatial_times_{label}"]
             if dimension == 2:
-                center = int(data[f"initial_site_{label}"])
+                center = active_centers.get(size, int(data[f"initial_site_{label}"]))
                 half_width = int(config["spatial_crop_half_width"])
                 selected = (rows >= center - half_width) & (rows <= center + half_width)
                 rows = rows[selected]
