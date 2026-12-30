@@ -13,3 +13,5 @@ bash results/paper_j0/submit_sockeye.sh
 ```
 
 The full-size 80×80 one-realization prototype completed both models in 2m37s and peaked at 1.61 GiB; its survival, participation, fidelity, and spatial arrays passed finite-value and range checks. The single Slurm job requests 12 cores, 48 GiB, and six hours; there is no array. To redraw from completed checkpoints, run `.venv/bin/python results/paper_j0/run_all.py --collect-only`. To replot a saved figure without checkpoints, use `.venv/bin/python results/paper_j0/make_figures.py --figure 1 --plot-only` (replace 1 with 2, 3, 4, 5, or 7).
+
+The full job `14807123` completed all 480 model-size-realization cases in 10m33s, peaking at 15.5 GiB. All six figure datasets were checked for finite values and replotted using only their archived `data.npz` files. Figure 1 gives half-decay times of 9.5, 21.8, 34.5 for the 1D sizes and 17.5, 108.1, 274.6 for the 2D sizes. The late-time averages use the configured `10^5..10^6` subwindow of the dynamics grid; at the middle sizes, isotropic survival is 0.460 in 1D and 0.424 in 2D.

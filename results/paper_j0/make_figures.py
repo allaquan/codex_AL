@@ -150,6 +150,12 @@ def plot_spatial(config: dict, data: dict, folder: Path, dimension: int) -> None
             rows = data[f"spatial_rows_{label}"]
             spatial = data[f"spatial_{label}"]
             times = data[f"spatial_times_{label}"]
+            if dimension == 2:
+                center = int(data[f"initial_site_{label}"])
+                half_width = int(config["spatial_crop_half_width"])
+                selected = (rows >= center - half_width) & (rows <= center + half_width)
+                rows = rows[selected]
+                spatial = spatial[selected]
             image = axes[row, col].pcolormesh(np.log10(times), rows, spatial,
                                                shading="nearest", cmap="magma",
                                                norm=LogNorm(vmin=1e-5 if dimension == 2 else 1e-4, vmax=1))
