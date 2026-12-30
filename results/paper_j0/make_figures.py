@@ -198,10 +198,13 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=HERE / "config.json")
     parser.add_argument("--root", type=Path, default=HERE)
     parser.add_argument("--figure", type=int, choices=tuple(FIGURES), action="append")
+    parser.add_argument("--plot-only", action="store_true",
+                        help="Redraw figure.png from its saved data.npz without checkpoints")
     args = parser.parse_args()
     config, digest = load_config(args.config)
     for number in args.figure or FIGURES:
-        print(collect_figure(config, digest, args.root, number), flush=True)
+        if not args.plot_only:
+            print(collect_figure(config, digest, args.root, number), flush=True)
         print(plot_figure(config, args.root, number), flush=True)
 
 
