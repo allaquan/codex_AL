@@ -12,6 +12,7 @@ if [[ ! -x "$repo_root/.venv/bin/python" ]]; then
 fi
 export SCAN_CONFIG_DIR="${SCAN_CONFIG_DIR:-$repo_root/examples/uncorrelated_400}"
 export SCAN_OUTPUT="${SCAN_OUTPUT:-$repo_root/results/uncorrelated_400_data}"
+export SCAN_REPO_ROOT="$repo_root"
 "$repo_root/.venv/bin/python" "$repo_root/cluster/scan.py" plan "$SCAN_CONFIG_DIR/1d_W30_g10.json" --output "$SCAN_OUTPUT"
 "$repo_root/.venv/bin/python" - "$SCAN_CONFIG_DIR" <<'PY'
 import json
