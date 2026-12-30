@@ -13,7 +13,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=HERE / "config.json")
     parser.add_argument("--root", type=Path, default=HERE)
-    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--workers", type=int, default=12)
     parser.add_argument("--collect-only", action="store_true")
     args = parser.parse_args()
     config, digest = load_config(args.config)

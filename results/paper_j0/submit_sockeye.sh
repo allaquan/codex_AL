@@ -13,7 +13,7 @@ fi
 mkdir -p "$study_root/slurm"
 export PAPER_STUDY_ROOT="$study_root"
 job="$(sbatch --parsable --account=st-rkrems-1 --partition=cascade \
-  --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=96G --time=06:00:00 \
+  --nodes=1 --ntasks=1 --cpus-per-task=12 --mem=48G --time=06:00:00 \
   --job-name=paper_j0 --output="$study_root/slurm/%j.out" \
   "$study_root/slurm_job.sh")"
 echo "job=$job output=$study_root"

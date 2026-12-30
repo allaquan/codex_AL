@@ -12,4 +12,4 @@ The draft does not specify realization count, boundary conditions, random-state 
 bash results/paper_j0/submit_sockeye.sh
 ```
 
-The single Slurm job requests eight cores, 96 GiB, and six hours; there is no array. To redraw from completed checkpoints, run `.venv/bin/python results/paper_j0/run_all.py --collect-only`. To replot a saved figure, use `.venv/bin/python results/paper_j0/make_figures.py --figure 1` (replace 1 with 2, 3, 4, 5, or 7).
+The full-size 80×80 one-realization prototype completed both models in 2m37s and peaked at 1.61 GiB; its survival, participation, fidelity, and spatial arrays passed finite-value and range checks. The single Slurm job requests 12 cores, 48 GiB, and six hours; there is no array. To redraw from completed checkpoints, run `.venv/bin/python results/paper_j0/run_all.py --collect-only`. To replot a saved figure, use `.venv/bin/python results/paper_j0/make_figures.py --figure 1` (replace 1 with 2, 3, 4, 5, or 7).
