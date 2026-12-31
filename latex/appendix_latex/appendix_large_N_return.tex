@@ -1,0 +1,244 @@
+% Insert with \input{appendix_latex/appendix_large_N_return} before
+% \bibliography{references} in main.tex.  The main preamble already loads
+% amsmath and amssymb and defines \ket and \bra.
+\section{Infinite time return probability in the isotropic model}
+\label{app:large_N_return}
+
+We consider the isotropic Hamiltonian of Eqs.~\eqref{eq:full_hamiltonian}--\eqref{eq:isotropic_hopping} with $J=0$ and $N$ sites, 
+independent site energies
+$\epsilon_i\sim\mathcal U[-W/2,W/2]$.
+Let $D=\sum_i\epsilon_i\ket{i}\bra{i}$ and
+$\ket{u}=\sum_i\ket{i}$. Since
+$V_{\mathrm{iso}}=\gamma I-\gamma\ket{u}\bra{u}$, the uniform term
+$\gamma I$ can be removed. We diagonalize
+\begin{equation}
+ K=D-\gamma\ket{u}\bra{u},
+ \label{eq:app_rank_one}
+\end{equation}
+where $E$ and $\phi_E$ are the eigenvalues and eigenvectors of $K$.
+Each site $i$ obeys
+$(\epsilon_i-E)\phi_E(i)=\gamma\sum_j\phi_E(j)$. The eigenvalue equation is 
+\begin{equation}
+ 1=\gamma\sum_{i=1}^N\frac{1}{\epsilon_i-E},\qquad
+ |\phi_E(i)|^2=\frac{(\epsilon_i-E)^{-2}}
+ {\sum_j(\epsilon_j-E)^{-2}}.
+ \label{eq:app_secular_weights}
+\end{equation}
+Thus, for a given set of site energies $\{\epsilon_i\}$, eigenvalues $E$
+and eigenstates $\phi_E$ can be solved for.
+
+The infinite time single-site return probability is given by
+\begin{equation}
+ \overline P_i^{\,\infty}=
+ \lim_{T\to\infty}\frac{1}{T}\int_0^T P_i(t)\,dt
+ =\sum_E|\phi_E(i)|^4,
+ \label{eq:app_time_return}
+\end{equation}
+where the off-diagonal terms ($E\neq E'$), which oscillate as
+$e^{-i(E-E')t}$, average out in the long-time limit.
+
+
+The participation ratio for each eigenstate is 
+$\operatorname{IPR}(E)=\sum_i|\phi_E(i)|^4$. Exchanging two finite sums yields~\cite{Misguich2016}
+\begin{equation}
+ \frac{1}{N}\sum_i\overline P_i^{\,\infty}
+ =\frac{1}{N}\sum_E\operatorname{IPR}(E).
+ \label{eq:app_return_ipr}
+\end{equation}
+The spectrum has one extended collective state 
+and $N-1$ gap states ~\cite{Celardo2016}. Let
+$\operatorname{IPR}_{\mathrm{coll}}$ and $\operatorname{IPR}(E)$ be the IPRs of the collective
+state and of a randomly chosen gap state with energy $E$. Averaging Eq.~\eqref{eq:app_return_ipr} over disorder gives,
+for any site $i_0$,
+\begin{equation}
+ \mathbb E[\overline P_{i_0}^{\,\infty}]
+ =\frac{N-1}{N}\mathbb E[\operatorname{IPR}(E)]
+ +\frac{1}{N}\mathbb E[\operatorname{IPR}_{\mathrm{coll}}].
+ \label{eq:app_return_decomp}
+\end{equation}
+For large $N$, $\mathbb E[\overline P_{i_0}^{\,\infty}]\approx \mathbb E[\operatorname{IPR}(E)]$.
+
+We now argue that $\mathbb E[\operatorname{IPR}(E)]$ is approximately independent of $N$ for
+large $N$. We approximate the site energies as evenly spaced by
+$\Delta_N=W/N$. Numbering them in increasing order from the site energy just
+below $E$, their distances from $E$ are
+\begin{equation}
+ \epsilon_n-E=(n-f)\Delta_N,\qquad n=0,\pm1,\pm2,\ldots,
+ \label{eq:app_even_spacing}
+\end{equation}
+where $f=(E-\epsilon_0)/\Delta_N$, with $0<f<1$, is the distance of $E$ above
+the nearest lower site energy $\epsilon_0$ in units of $\Delta_N$. By
+Eq.~\eqref{eq:app_secular_weights}, the probability on site $n$ is
+proportional to $(n-f)^{-2}$, and $\Delta_N$ cancels from the IPR. Because
+this probability decreases as $n^{-2}$, the sums converge and can be extended
+to all integers $n$ for large $N$, giving
+\begin{equation}
+ \operatorname{IPR}(E)=
+ \frac{\sum_n (n-f)^{-4}}{\left[\sum_n (n-f)^{-2}\right]^2}
+ =1-\frac{2}{3}\sin^2(\pi f).
+ \label{eq:app_ipr_scaling}
+\end{equation}
+Within this approximation, $1/3\leq\operatorname{IPR}(E)\leq1$ for every gap
+state when $N$ is large. The disorder-averaged return probability
+$\mathbb E[\overline P_{i_0}^{\,\infty}]\approx\mathbb E[\operatorname{IPR}(E)]$
+is therefore at least about $1/3$ and approximately independent of $N$.
+
+We now demonstrate this result numerically without the even spacing approximation, and for finite values of $N$.
+For each disorder realization, we draw $N$ random site energies and find all $N$ solutions
+$E$ of Eq.~\eqref{eq:app_secular_weights}. The corresponding
+probabilities $|\phi_E(i)|^2$ are used to calculate $\operatorname{IPR}(E)$, and
+Eq.~\eqref{eq:app_return_ipr} is used to calculate the return probability averaged over all
+initial sites. We use $W=30$ and $\gamma=10$ and the
+lattice sizes of $N=250$, $500$, and $1000$ in one dimension and $N=50^2$,
+$80^2$, and $100^2$ in two dimensions.
+
+\begin{table}[t]
+ \caption{Disorder averaged infinite-time
+ $\mathbb E[\overline P_{i_0}^{\,\infty}]$ and 
+ $\mathbb E[\operatorname{IPR}(E)]$ from the numerical solution of
+ Eq.~\eqref{eq:app_secular_weights} for $W=30$, $\gamma=10$, and $J=0$. The
+ standard error of each value is at most $3\times10^{-4}$.}
+ \label{tab:app_return}
+ \begin{ruledtabular}
+ \begin{tabular}{lcc}
+  $N$ & $\mathbb E[\overline P_{i_0}^{\,\infty}]$
+  & $\mathbb E[\operatorname{IPR}(E)]$ \\
+  \hline
+  $250$ & $0.4397$ & $0.4415$ \\
+  $500$ & $0.4396$ & $0.4405$ \\
+  $1000$ & $0.4395$ & $0.4399$ \\
+  $50^2$ & $0.4393$ & $0.4395$ \\
+  $80^2$ & $0.4392$ & $0.4393$ \\
+  $100^2$ & $0.4395$ & $0.4396$ \\
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+
+Table~\ref{tab:app_return} shows that both the return probability
+$\mathbb E[\overline P_{i_0}^{\,\infty}]$ and the average gap-state IPR
+$\mathbb E[\operatorname{IPR}(E)]$ are approximately $0.44$ for all values of $N$
+considered here in one and two dimensions, with a largest difference of
+$2.3\times10^{-3}$ between any two values in the table. As $N$
+increases, $\mathbb E[\operatorname{IPR}(E)]$ approaches
+$\mathbb E[\overline P_{i_0}^{\,\infty}]$, as expected from
+Eq.~\eqref{eq:app_return_decomp}. The numerical solution therefore supports the conclusion that the
+infinite-time return probability is nonzero and approximately independent of
+$N$. The absence of a systematic decrease with $N$
+indicates that the probability retained at the initial site is not a
+finite size effect.
+
+\begin{comment}
+\subsection{Limit of a randomly selected gap state}
+
+We use the exponential-spacing representation of uniform order statistics
+to couple all system sizes. Let $U$ be uniform on $(0,1)$ and set
+$K_N=1+\lfloor(N-1)U\rfloor$. Thus $K_N$ is uniform on the internal gaps
+and $K_N/N\to U$ almost surely. Independently, take two sequences of
+independent unit-mean exponential variables $g_m^+$ and $g_m^-$, and define
+\begin{equation}
+ \begin{aligned}
+ \xi_0&=0,\qquad \xi_m=\sum_{r=1}^m g_r^+,\\
+ \xi_{-m}&=-\sum_{r=1}^m g_r^-
+ \qquad(m\geq1).
+ \end{aligned}
+ \label{eq:app_gap_points}
+\end{equation}
+At size $N$, retain the indices $-(K_N-1)\leq m\leq N-K_N$.
+Together with two fixed, independent exponential end spacings, the retained
+internal spacings give $N+1$ exchangeable exponential variables with sum
+$T_N$. After division by $T_N$, they have exactly the distribution of the
+spacings of $N$ independent uniform points in an interval. Up to a common
+energy offset, the retained site energies are therefore distributed as
+$W\xi_m/T_N$. The strong law gives $T_N/N\to1$ almost surely: the two
+retained partial sums each have a length proportional to $N$ almost surely,
+and the end spacings divided by $N$ vanish.
+
+Write the root in the selected gap as $Wy_N/T_N$ relative to its left
+endpoint, where $0<y_N<\xi_1$. The secular equation
+\eqref{eq:app_secular_weights} is exactly
+\begin{equation}
+ \sum_{m=-(K_N-1)}^{N-K_N}\frac{1}{\xi_m-y_N}
+ =\frac{W}{\gamma T_N}.
+ \label{eq:app_finite_root}
+\end{equation}
+The positive and negative tails of the sum have leading terms $1/m$ and
+$-1/m$, respectively. Their unpaired harmonic contribution tends to
+\begin{equation}
+ H_{N-K_N}-H_{K_N-1}\longrightarrow
+ \log\frac{1-U}{U},
+ \label{eq:app_harmonic}
+\end{equation}
+where $H_n=\sum_{m=1}^n1/m$. The limiting root is thus the unique
+$y\in(0,\xi_1)$ satisfying
+\begin{equation}
+ \log\frac{1-U}{U}
+ +\lim_{M\to\infty}\sum_{m=-M}^{M}\frac{1}{\xi_m-y}=0.
+ \label{eq:app_limit_root}
+\end{equation}
+The sum in Eq.~\eqref{eq:app_limit_root} is paired symmetrically in energy
+rank; it is not an absolutely convergent sum of reciprocals.
+
+For completeness, its convergence and the passage from
+Eq.~\eqref{eq:app_finite_root} can be checked directly. The strong law gives
+$\xi_{\pm m}/m\to\pm1$ almost surely. Moreover,
+$\mathbb E|\xi_m-m|\leq\sqrt m$ and
+$\mathbb E|\xi_{-m}+m|\leq\sqrt m$. On each compact subinterval of
+$(0,\xi_1)$, subtract $1/m$ from the positive-rank reciprocal and add
+$1/m$ to the negative-rank reciprocal. For all sufficiently large $m$,
+the absolute remainders are bounded by a finite constant, uniform over
+sufficiently large $m$, times
+$(|\xi_{\pm m}\mp m|+1)/m^2$. The sum of the latter quantities is finite
+almost surely: its expectation is finite because
+$\sum_m m^{-3/2}<\infty$. The correction series
+therefore converges almost surely and uniformly on each such compact
+interval. Since $K_N-1$ and $N-K_N$ both diverge, Eqs.~\eqref{eq:app_harmonic}
+and \eqref{eq:app_finite_root}, together with $W/(\gamma T_N)\to0$,
+imply uniform convergence of the finite secular functions to the left side
+of Eq.~\eqref{eq:app_limit_root}. That limiting function is continuous and
+strictly increasing, tending to $-\infty$ at $y\downarrow0$ and to
+$+\infty$ at $y\uparrow\xi_1$. Bracketing its unique root shows that
+$y_N\to y$ almost surely under this coupling.
+
+The common scale $W/T_N$ cancels from the IPR computed with
+Eq.~\eqref{eq:app_secular_weights}. Consequently,
+\begin{equation}
+ I_N=\frac{\displaystyle\sum_{m=-(K_N-1)}^{N-K_N}
+ (\xi_m-y_N)^{-4}}
+ {\left[\displaystyle\sum_{m=-(K_N-1)}^{N-K_N}
+ (\xi_m-y_N)^{-2}\right]^2}.
+ \label{eq:app_finite_ipr}
+\end{equation}
+The strong law implies $|\xi_m-y_N|$ grows at least linearly in $|m|$
+outside a sufficiently large, sample-dependent rank window. Thus the
+tails of the numerator and denominator in Eq.~\eqref{eq:app_finite_ipr}
+are bounded, uniformly for sufficiently large $N$, by constant multiples
+of $\sum_{|m|>M}|m|^{-4}$ and $\sum_{|m|>M}|m|^{-2}$, respectively. Both
+vanish as $M\to\infty$. Termwise convergence in a finite rank window then
+gives
+\begin{equation}
+ I_N\longrightarrow I_\infty:=
+ \frac{\displaystyle\sum_{m\in\mathbb Z}(\xi_m-y)^{-4}}
+ {\left[\displaystyle\sum_{m\in\mathbb Z}
+ (\xi_m-y)^{-2}\right]^2}.
+ \label{eq:app_limit_ipr}
+\end{equation}
+This convergence holds almost surely under the coupling. The two series
+are finite and positive, and at least two terms in the
+denominator are nonzero. Hence $0<I_\infty<1$. Also $0\leq I_N\leq1$,
+so bounded convergence and Eq.~\eqref{eq:app_return_decomp} establish
+\begin{equation}
+ \boxed{\lim_{N\to\infty}
+ \mathbb E_\epsilon[\overline P_{i_0}^{\,\infty}]
+ =C:=\mathbb E[I_\infty]>0.}
+ \label{eq:app_positive_return}
+\end{equation}
+For fixed positive $W$ and $\gamma$, the limiting expression is the same:
+those parameters enter Eq.~\eqref{eq:app_finite_root} only through
+$W/(\gamma T_N)$, which vanishes. Equation
+\eqref{eq:app_positive_return} does not evaluate $C$ in closed form. In
+particular, the finite-size, late-time values reported in
+Fig.~\ref{fig:survival_probability} do not by themselves determine the
+ensemble-mean, infinite-time limit in Eq.~\eqref{eq:app_positive_return}.
+
+\end{comment}

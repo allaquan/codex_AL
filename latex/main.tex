@@ -1,0 +1,660 @@
+\documentclass[aps,prb,reprint,superscriptaddress,nofootinbib]{revtex4-2}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{comment}
+\hypersetup{hidelinks}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\vert #2\rangle}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Ns}{N_{\mathrm{s}}}
+\newcommand{\Hsr}{H_{\mathrm{sr}}}
+\newcommand{\VLR}{V_{\mathrm{LR}}}
+
+\begin{document}
+
+\title{Multicenter Quasi-Localization in the Post-Shielding Regime for Disordered Long-Range Lattices}
+
+\author{Author Name}
+\affiliation{Department and institution to be added}
+
+\date{\today}
+
+\begin{abstract}
+Long-range hopping couples spatially separated lattice 
+sites and is generally expected to enable wavefunction 
+delocalization. Lattice models exhibiting cooperative shielding 
+constitute an important exception, 
+as the hopping structure can shield the dynamics from the long-range couplings. 
+In the absence of on-site disorder, cooperative shielding is exact when the 
+excited-state subspace is invariant and all states within this 
+subspace share a common eigenvalue of the long-range hopping operator.
+This condition is satisfied by models with isotropic hopping, 
+but not by those with off-diagonal disorder.
+In the presence of on-site disorder, 
+however, cooperative shielding is only transient and eventually decays. 
+We investigate the wavefunction dynamics beyond 
+the shielded regime by studying the long-time evolution 
+of an initially localized state in finite 
+one- and two-dimensional disordered lattices.
+We show that, even in this post-shielding regime, 
+isotropic hopping does not lead 
+to complete delocalization. 
+Instead, a substantial fraction of the probability 
+remains at the initial site, while the remainder is distributed 
+over a small, approximately size-independent number of spatially separated sites, 
+forming a multicenter quasi-localized state that persists up to the longest simulated times.
+In contrast, off-diagonal disorder leads to broad delocalization.
+These results demonstrate that the structure of long-range hopping 
+governs not only cooperative shielding but also the character of the dynamics following its breakdown.
+
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Disorder can suppress quantum transport even when every site remains connected
+to its neighbors. Anderson localization arises from disorder-induced interference 
+among multiple scattering paths, which suppresses diffusion and 
+leads to spatially localized wave functions~\cite{Anderson1958,Abrahams1979,EversMirlin2008}.
+The range and structure of the hopping are central to this effect. Short-range hopping
+provides the standard setting for localization, whereas long-range hopping
+creates direct paths between widely separated sites and can generate an
+increasing number of resonances as the lattice size grows~\cite{Levitov1990,Mirlin1996,Rodriguez2003,Biddle2011}. 
+This increased connectivity generally promotes wave-function delocalization. 
+However, long-range hopping does not necessarily preclude 
+localization as correlations among the hopping amplitudes can 
+preserve localized or nonergodic states despite direct coupling between spatially distant sites~\cite{Cao2017,Nosov2019}.
+An example is a lattice models that exhibit cooperative shielding~\cite{Santos2016,Celardo2016}.
+\citet{Celardo2016} demonstrated this in a homogeneous isotropic hopping model, 
+in which every pair of distinct sites is coupled with the same amplitude. 
+In this model, the dynamics remain independent of the long-range hopping 
+for a finite time interval which increases with the number of lattice sites. 
+Consequently, a wavefunction can remain localized in the infinite-lattice limit.
+Numerical studies subsequently demonstrated shielding and localization for three-dimensional lattice models with 
+isotropic hopping~\cite{Cantin2018}. Cooperative shielding was also observed in two-dimensional 
+lattices with weak on-site disorder, whereas sufficiently strong disorder destroyed the shielding 
+effect~\cite{Wang2023}. In the weak disorder regime, the Hamiltonian eigenstates exhibited 
+multicenter states, with significant weight concentrated around several spatially separated sites.
+These results show that homogeneous long-range
+hopping can preserve localization behavior in several dimensions.
+Because cooperative shielding persists only for a finite time, one might expect an 
+initially localized wave function to delocalize once the shielding effect decays,
+as the long-range hopping terms become relevant to the dynamics.
+We show, however, that the wavefunction dynamics do not follow this expectation.
+To the best of our knowledge, this work provides the first investigation of this post-shielding regime.
+
+We analyze cooperative shielding in arbitrary spatial dimensions 
+based on the conditions established in 
+Ref.~\cite{Celardo2016} for the long-range hopping operator. 
+Exact shielding requires that the long-range hopping operator preserve the 
+excited-state subspace and that all states within this subspace share a common eigenvalue, when acted on by the operator. 
+We examine whether these conditions are satisfied for isotropic and off-diagonally 
+disordered hopping models. For models exhibiting cooperative shielding, 
+We use the decay of the fidelity between the full and short-range dynamics to 
+identify the timescale for the breakdown of shielding and 
+then examine the subsequent evolution for a state initially localized on a single site.
+We find that, in one- and two-dimensional lattices with isotropic hopping, 
+the breakdown of cooperative shielding does not lead to complete delocalization. 
+Instead, the wave function remains distributed over a sparse set of spatially separated sites, 
+giving rise to states that we refer to as multicenter quasi-localized states.
+Related multipeaked structures arise in Mott resonances, 
+which involve pairs of spatially separated localized states, 
+and in necklace states, where several nearly resonant localized modes 
+hybridize to form an extended structure ~\cite{Ivanov2017,Pendry1987,Bertolotti2005,Sebbah2006,Labonte2012,Sgrignuoli2015}.
+The multicenter states observed here arise 
+in a distinct setting as they emerge dynamically from an 
+initially site-localized excitation rather than from a 
+pre-existing resonant configuration.
+
+We contrast the isotropic model with long-range models that 
+lack uniform hopping due to off-diagonal disorder, 
+in which the hopping amplitudes are chosen randomly. 
+We examine the dynamics of a wavefunction initially localized on one site for these lattice models
+and demonstrate that they exhibit qualitatively different long-time dynamics from the isotropic model.
+
+
+
+\section{Methodology}
+\label{Sec:Methodology}
+
+We analytically examine the conditions for exact shielding from long-range
+hopping models in an arbitrary dimension with
+isotropic hopping or off-diagonal disorder. For exact shielding
+on-site disorder is not present. The Hamiltonian
+$H=H_{\mathrm{NN}}+\VLR$, where $H_{\mathrm{NN}}$ describes uniform
+nearest-neighbor hopping and $\VLR$ is the model-dependent long-range hopping
+operator.
+We examine two necessary conditions for exact shielding: $[H_{\mathrm{NN}},\VLR]=0$ 
+and that all states within the excited-state subspace 
+share a common eigenvalue $\nu$ of $\VLR$. For any initial state $\ket{\psi(0)}$ in this
+subspace, the evolution follows
+\begin{equation}
+ e^{-iHt/\hbar}\ket{\psi(0)}
+ =e^{-ivt/\hbar}e^{-iH_{\mathrm{NN}}t/\hbar}\ket{\psi(0)}.
+ \label{eq:shielded_evolution}
+\end{equation}
+The factor $e^{-ivt/\hbar}$ is a global phase and has no affect on physical observables.
+Thus, the dynamics within the excited-state subspace is governed by
+$H_{\mathrm{NN}}$ alone. 
+
+\begin{comment}
+
+To assess these conditions analytically, we apply $\VLR$ to the momentum
+eigenstates $\ket{\bm{k}}$ of $H_{\mathrm{NN}}$. If every momentum state
+remains an eigenstate of $\VLR$, the operators commute. For random hopping,
+it is sufficient to examine the uniform, zero-momentum mode,
+\begin{equation}
+ \ket{s}=\frac{1}{\sqrt{N}}\sum_{i=1}^{N}\ket{i},
+ \label{eq:uniform_state}
+\end{equation}
+where $N$ is the total number of sites. This mode lies at the nondegenerate minimum of the
+uniform nearest-neighbor dispersion. Thus, if
+$V_{\mathrm{rand}}\ket{s}\not\propto\ket{s}$, the long-range operator
+couples it to states of different nearest-neighbor energy and
+$[H_{\mathrm{NN}},V_{\mathrm{rand}}]\neq0$. Here, $\ket{s}$ denotes the
+nearest-neighbor ground-state mode, rather than the ground state of the
+random-hopping Hamiltonian. We then act \(V_{\mathrm{LR}}\) on the excited-state subspace, 
+i.e. the subspace orthogonal to \(|s\rangle\), to determine whether every state in this subspace 
+is an eigenstate of \(V_{\mathrm{LR}}\) with the same eigenvalue. These tests
+establish whether the exact shielding mechanism applies in to lattice models with no on-site disorder.
+
+
+\end{comment}
+
+We next treat the corresponding models numerically on finite lattices with
+on-site disorder. In the shielded regime, disorder-induced mixing at finite
+lattice size limits the duration of shielded dynamics. We quantify this decay
+by the fidelity half-decay time $\tau_{1/2}$ defined below. The full
+Hamiltonian is
+\begin{equation}
+ H=H_0+\VLR,
+ \label{eq:full_hamiltonian}
+\end{equation}
+where the short-range Hamiltonian, common to all models, is
+\begin{equation}
+ H_0=-J\sum_{(i,j)\in\mathcal{B}}
+ \left(\ket{i}\bra{j}+\ket{j}\bra{i}\right)
+ +\sum_{i=1}^{N}\epsilon_i\ket{i}\bra{i}.
+ \label{eq:short_range_hamiltonian}
+\end{equation}
+Here, $\ket{i}$ denotes a particle that occupies site $i$, $J$ is the nearest-neighbor hopping amplitude, 
+and $\mathcal{B}$ is the set of unordered nearest-neighbor pairs. 
+The site energies are independent random variables
+drawn from $\epsilon_i\sim\mathcal{U}[-W/2,W/2]$, where $W$ is the on-site
+disorder strength. For all models and dimensions considered, we use
+$J=0.1$ and $W=30$.
+
+Throughout the numerical results, $\Omega_0$ denotes an arbitrary reference
+energy. All Hamiltonian parameters and eigenenergies are reported in units of
+$\Omega_0$, and time is reported in units of
+$t_0=\hbar/\Omega_0$. We therefore set
+$\hbar=\Omega_0=1$ in the numerical calculations.
+For the models exhibiting cooperative shielding, we consider one- and
+two-dimensional lattices with homogeneous isotropic hopping,
+\begin{equation}
+ V_{\mathrm{iso}}=-\gamma\sum_{1\leq i<j\leq N}
+ \left(\ket{i}\bra{j}+\ket{j}\bra{i}\right),
+ \label{eq:isotropic_hopping}
+\end{equation}
+where $\gamma>0$ is independent of distance and direction. The summation,
+$\sum_{1\leq i<j\leq N}$ runs over all unordered pairs of distinct sites,
+including nearest neighbors, exactly once. Thus, the long-range term adds to the
+nearest-neighbor hopping already present in $H_0$. For all isotropic
+calculations, in both one and two dimensions, we use $\gamma=10$.
+
+To quantify the duration of shielding~\cite{Celardo2016}, we compare evolution under $H$ with
+evolution under $H_0$ for the same on-site disorder realization. The initial
+state is a normalized random superposition of the excited eigenstates of $H$,
+\begin{equation}
+ \ket{\psi_{\mathrm{in}}}=\sum_{n=1}^{N-1}c_n\ket{\phi_n},
+ \qquad \sum_{n=1}^{N-1}|c_n|^2=1,
+\end{equation}
+where $H\ket{\phi_n}=E_n\ket{\phi_n}$ and $n=0$ labels the ground state. The
+fidelity is
+\begin{equation}
+ F(t)=\left|\bra{\psi_{\mathrm{in}}}
+ e^{iH_0t/\hbar}e^{-iHt/\hbar}
+ \ket{\psi_{\mathrm{in}}}\right|^2.
+ \label{eq:shielding_fidelity}
+\end{equation}
+A fidelity close to unity indicates strong similarity between the two time-evolved states, 
+where \(F=1\) occurs when they differ only by a global phase.
+We average the fidelity over the sampled realizations to obtain
+$\overline{F(t)}$, including the on-site disorder and random initial states.
+The shielding duration is then defined by the first half-decay time of this
+averaged value,
+\begin{equation}
+ \tau_{1/2}=\inf\left\{t>0:\overline{F(t)}\leq\frac{1}{2}\right\}.
+ \label{eq:shielding_duration}
+\end{equation}
+
+For comparison, we consider one- and two-dimensional models with random
+long-range hopping,
+\begin{equation}
+ V_{\mathrm{rand}}=-\sum_{1\leq i<j\leq N}\xi_{ij}
+ \left(\ket{i}\bra{j}+\ket{j}\bra{i}\right),
+ \label{eq:random_hopping}
+\end{equation}
+where the real amplitudes $\xi_{ij}$ are independently drawn for each
+unordered pair from $\mathcal{U}[-\lambda/2,\lambda/2]$. The parameter
+$\lambda>0$ sets the width of the hopping disorder distribution. Assigning the
+same amplitude to both directions ensures Hermiticity.
+We use $\lambda=1$ in every dimension considered. The random model provides a
+comparison with the isotropic model when exact shielding conditions are
+not satisfied.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/shielding_fidelity.pdf}
+    \caption{Panels (a) and (b) depict the mean shielding fidelity, $\overline{F(t)}$, 
+    for one-dimensional and two-dimensional lattice models with isotropic hopping, respectively. 
+    Different lattice sizes are considered, with $N=250$, $500$, and $1000$ 
+    for the one-dimensional case, and $N=50^2$, $80^2$, and $100^2$ 
+    for the two-dimensional case, where $N$ denotes the total number of lattice sites.
+    The horizontal dashed line denotes $\overline{F}=1/2$, 
+    while the colored vertical dotted lines and markers indicate the 
+    corresponding fidelity half-decay times, $\tau_{1/2}$.}
+    \label{fig:shielding_fidelity}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/survival_probability.pdf}
+    \caption{Survival probability $P(t)=|\langle\psi_0|\psi(t)\rangle|^2$
+    of the initially populated site at different propagation times and lattice
+    sizes. Isotropic hopping models are shown in panels (a) and (c), while
+    off-diagonal-disorder hopping models are shown in panels (b) and (d), for
+    one- and two-dimensional lattices, respectively. In the isotropic panels, colored
+    vertical dotted lines mark the fidelity half-decay time $\tau_{1/2}$ for
+    each lattice size.}
+    \label{fig:survival_probability}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/participation_ratio.pdf}
+    \caption{Time dependent participation ratio
+    $\mathrm{PR}(t)=1/\sum_i|\psi_i(t)|^4$ for different lattice sizes.
+    Isotropic hopping models is shown in panels (a) and (c), while
+    off-diagonal hopping disorder models is shown in panels (b) and (d), for one- and
+    two-dimensional lattices, respectively. Colored vertical dotted lines in
+    the isotropic panels indicate the fidelity half-decay time $\tau_{1/2}$
+    for each lattice size.}
+    \label{fig:participation_ratio}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/wavepacket_dynamics_1d.pdf}
+    \caption{Representative eigenstate structure and wave-packet dynamics in
+    one dimension. Panels (a) and (d) show the site-resolved probability
+    density $|\phi_i|^2$ of a representative eigenstate for $N=1000$.
+    The middle and right columns show the time-dependent probability density
+    $|\psi_i(t)|^2$ for $N=500$ and $N=1000$, respectively.
+    Isotropic hopping model is shown in panels (a)--(c), and off-diagonal hopping
+    disorder model is shown in panels (d)--(f).}
+    \label{fig:wavepacket_dynamics_1d}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/wavepacket_dynamics_2d.pdf}
+    \caption{Representative eigenstate structure and wave-packet dynamics in
+    two dimensions. Panels (a) and (d) show the probability density
+    $|\phi_i|^2$ of a representative eigenstate for $N=100^2$ using a
+    flattened site index. The middle and right columns show the
+    time-dependent probability density $|\psi_i(t)|^2$ for $N=50^2$ and
+    $N=100^2$, respectively. Isotropic hopping model is shown in panels (a)--(c), and off-diagonal hopping
+    disorder model is shown in panels (d)--(f).}
+    \label{fig:wavepacket_dynamics_2d}
+\end{figure*}
+
+
+
+
+We examine the dynamics of a wavefunction following an initial excitation at
+a single site near the center of the lattice. These dynamics allow us to
+compare the models and investigate changes associated with the loss of
+shielding. With $\ket{\psi_0}=\ket{i_0}$, the time-evolved state is
+\begin{equation}
+ \ket{\psi(t)}=e^{-iHt/\hbar}\ket{i_0}.
+ \label{eq:site_initial_evolution}
+\end{equation}
+We use two complementary observables for confinement of the wavefunction. The
+survival probability,
+\begin{equation}
+ P(t)=\left|\braket{\psi_0}{\psi(t)}\right|^2
+     =\left|\braket{i_0}{\psi(t)}\right|^2,
+ \label{eq:survival_probability}
+\end{equation}
+measures the probability remaining at the initially occupied site.
+Persistently large values indicate retention of the initial excitation,
+whereas a decrease in this value indicates redistribution to other sites.
+The time-dependent participation ratio is defined as 
+\begin{equation}
+ \mathrm{PR}(t)=\frac{1}{\displaystyle\sum_{i=1}^{N}|\psi_i(t)|^4},
+ \qquad \psi_i(t)=\braket{i}{\psi(t)}.
+ \label{eq:participation_ratio}
+\end{equation}
+At a given time $t$, $1\leq\mathrm{PR}(t)\leq N$ estimates the
+effective number of occupied sites: a small value indicates concentration on
+relatively few sites, while a large value indicates occupation of many sites.
+Its dependence on lattice size provides an additional diagnostic. For a $d$-dimensional lattice 
+with $N=L^d$ sites, where $L$ is the number of sites per dimension,
+an extended state exhibits $\mathrm{PR}\propto L^d$, 
+whereas for a localized state the participation ratio becomes 
+independent of $N$ ~\cite{EversMirlin2008,Mirlin1996}. Together, $P(t)$ 
+and $\mathrm{PR}(t)$ quantify probability retention and spatial spreading.
+Finally, we track the site-resolved probability,
+\begin{equation}
+ p_i(t)=\left|\braket{i}{\psi(t)}\right|^2.
+ \label{eq:site_probability}
+\end{equation}
+Its evolution provides a direct real-space view of spreading and of the
+spatial structure of the wave function, including the formation of separated
+regions of appreciable probability.
+
+
+
+
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Analytical conditions for cooperative shielding}
+\label{sec:results_analytical}
+
+We first identify how each long-range hopping term acts on the excited-state
+subspace introduced in Sec.~\ref{Sec:Methodology}, which is orthogonal to the
+uniform ground state. Exact shielding of this subspace requires two properties.
+First, the full evolution must not mix the excited-state subspace with the
+ground state. Second, all states within the excited-state subspace must share a 
+common eigenvalue of the long-range operator, such that its contribution to the dynamics is only a global phase.
+
+In Appendix~\ref{app:shielding_proofs}, we prove that isotropic hopping
+satisfies both conditions in any dimension. Every state in the excited-state
+subspace is an eigenstate of $V_{\mathrm{iso}}$ with the same eigenvalue
+$\gamma$, so the dynamics within this subspace is exactly the same as the
+dynamics generated by $H_{\mathrm{NN}}$ alone. The ground state is separated
+from the excited-state subspace by an energy gap $\gamma N$. Random
+off-diagonal disorder hopping fails both requirements, because it couples the
+ground state to the excited-state subspace and the eigenvalues of
+$V_{\mathrm{rand}}$ within that subspace are generically unequal. Exact cooperative shielding is therefore
+absent for models with off-diagonal disorder in any dimension.
+
+
+\subsection{Cooperative shielding timescale}
+\label{sec:results_shielding}
+
+
+Fig.~\ref{fig:shielding_fidelity} shows the mean fidelity as a function of
+time for finite one- and two-dimensional lattice models with
+isotropic hopping and on-site disorder. By comparing the evolution under the
+full Hamiltonian with that under $H_0$, these curves establish the time scale
+over which cooperative shielding remains effective and show how this
+dynamical agreement subsequently decays.
+In the one-dimensional lattice shown in
+Fig.~\ref{fig:shielding_fidelity}(a), all three mean fidelities begin at unity
+and decay, while increasing the lattice size from $N=250$ to $500$ and $1000$
+shifts the half-decay time from $\tau_{1/2}/t_0=4.6$ to $22.4$ and $43.4$,
+respectively. The two-dimensional square lattices in panel (b) show a similar behaviour
+where $\tau_{1/2}/t_0=107.7$, $288.2$, and $450.0$ for lattice sizes $N=50^2$, $80^2$,
+and $100^2$. Thus, in both dimensions, larger lattices preserve higher fidelity
+for longer times, although the fidelity eventually becomes small for every
+finite lattice displayed. Celardo \textit{et al.}~\cite{Celardo2016} showed that, in the strongly gapped
+regime with $W\gg J$, the shielding lifetime scales as
+$\tau_{1/2}\propto \hbar N/W$, with little dependence on the long-range
+coupling strength $\gamma$. We observe the same scaling in our
+calculations and the average normalized half-decay time is approximately
+$\tau_{1/2}/(Nt_0)\approx 0.0447$ for the one-dimensional lattice models and
+$\tau_{1/2}/(Nt_0)\approx 0.0444$ for the two-dimensional lattice models.
+The close agreement perhaps indicates that the shielding lifetime scales with the
+total number of sites $N$, rather than with the lattice dimension. However, a
+more comprehensive study over a broader range of lattice sizes and dimensions
+would be required to establish this scaling conclusively.
+Following the argument of Celardo \textit{et al.}, at fixed disorder strength
+and couplings, the scaling implies $\tau_{1/2}\rightarrow\infty$ as
+$N\rightarrow\infty$, so that cooperative shielding is expected to persist
+indefinitely in the infinite-lattice limit. 
+For any finite $N$, however, shielding persists only
+over a finite temporal range, where the post shielding regime is examined
+below.
+
+
+
+\subsection{Post-shielding regime}
+\label{sec:results_survival}
+
+
+We now examine the time evolution of a particle initially localized on a
+single lattice site. Fig.~\ref{fig:survival_probability} shows the survival
+probability $P(t)$ for isotropic and off-diagonally disordered hopping models
+in one and two dimensions.
+We first consider the isotropic models, which exhibits cooperative shielding.
+In both the one-dimensional lattices in panel (a) and the two-dimensional
+lattices in panel (c), $P(t)$ begins at unity and subsequently decays. The decay occurs over progressively 
+longer timescales as the lattice size increases. For each lattice size, 
+the observed decay timescale is consistent with the corresponding 
+fidelity half-decay time $\tau_{1/2}$, indicated by the vertical dotted lines. 
+For the purposes of the following analysis, we define the post-shielding regime as $t\geq 10\tau_{1/2}$. 
+Within this regime, the curves approach a steady state value, $P(t)\simeq0.44$ in one dimension
+and $P(t)\simeq0.43$ in two dimensions. This residual probability persists through the end of 
+the evolution shown, up to $t/t_0=10^4$ and $10^5$ in panels (a) and (c), respectively. 
+Additional numerical propagation extending to $t/t_0=10^{12}$ reveals no 
+further systematic decay beyond the times presented here. These
+observations support a substantial nonzero long-time survival probability,
+consistent with a persistent local memory as $t\rightarrow\infty$.
+
+The off-diagonally disordered hopping models shown
+in panels (b) and (d), for one
+and two dimensions respectively, do not exhibit cooperative shielding and
+show the opposite size dependence. Larger lattices produce faster decay of
+$P(t)$. This behavior is consistent with the increased number of long-range
+connections available for spatial spreading as the lattice grows. Consequently,
+there is no growing shielding lifetime that could preserve the initial site
+probability near unity at fixed time in the infinite-lattice limit. As such,
+the timescales of the decay of $P(t)$ is much earlier by roughly two orders of magnitude,
+near $t=0.1 t_0$. At later
+times, these models retain much less initial-site probability than the
+isotropic models, with the residual probability decreasing as $N$ increases.
+This loss of local memory is consistent with an extended wavefunction.
+
+Thus, in the isotropic models, substantial initial-site probability survives
+well beyond the shielding time. If the confinement of a wavefunction were governed solely by cooperative shielding, 
+then in the absence of such shielding one would expect long-range hopping to 
+enable tunneling across the many lattice sites far away, thereby promoting full delocalization of the wavefunction~\cite{Levitov1990,Rodriguez2003}.
+Instead, $P(t)$ remains large after the
+time evolution has departed from the short-range reference dynamics. Persistent local retention
+of the initial site therefore extends beyond the regime of cooperative shielding.
+The similar $P(t)$ values across the lattice sizes studied indicate 
+that this retained probability is mostly independent of lattice size, 
+suggesting that this effect is 
+intrinsic to the model rather than a artifact of lattice size.
+
+
+We next examine the complementary observable $\mathrm{PR}(t)$, 
+which characterizes the effective number of lattice sites over which the 
+wavefunction is distributed. 
+In the one-dimensional isotropic lattice shown in panel (a) of Fig.~\ref{fig:participation_ratio}, 
+\(\mathrm{PR}(t)\) begins at unity for all lattice sizes, 
+corresponding to the initially site-localized wave function, 
+and in each case subsequently increases before approaching a steady value of approximately \(3.4\).
+Although the wave function spreads over progressively longer time scales for larger lattices, 
+the late-time participation ratio remains approximately independent of lattice size.
+Panel (c) of Fig.~\ref{fig:participation_ratio} shows the corresponding behavior in two dimensions, 
+where $\mathrm{PR}(t)$ similarly approaches a steady-state value of approximately (3.5) for all lattice sizes considered. 
+These observations indicate that, in the post-shielding regime, the wavefunction remains distributed over only a small number of lattice sites.
+Moreover, in the post-shielding regime, the participation ratio is 
+approximately independent of lattice size, 
+consistent with a wavefunction that remains localized over a finite number of sites, 
+and provides numerical evidence for an asymptotic quasi-localization in the post-shielding regime.
+We observe a similar steady state participation ratio value for long extended times beyond
+the time ranges shown, extending to $t/t_0=10^{12}$. 
+It is noted that the steady state participation ratio value is similar between the one-dimensional
+and two-dimensional lattice cases, similar to Fig.~\ref{fig:survival_probability}, 
+reinforcing the possibility that this observed effect is lattice dimension independent. 
+
+Panels (b) and (d) of Fig.~\ref{fig:participation_ratio} provide the 
+complementary comparison for models with off-diagonal disorder, 
+which do not exhibit cooperative shielding, in one- and two-dimensional lattices, respectively.
+For both dimensions considered, 
+the participation ratio begins at unity. However, $\mathrm{PR}(t)$ 
+increases more rapidly than in models exhibiting cooperative shielding,
+consistent with the absence of shielding-induced confinement of the wavefunction to the initial site.
+Following the transient spreading of the wave function, the participation ratio 
+reaches a steady-state value where the wavefunction is occupied over 
+substantially more sites than in the isotropic hopping case.
+At these later times, the participation ratio is 
+approximately proportional to the lattice size, 
+consistent with a wavefunction that is extended over the lattice sites.
+Notably, the distinct scaling of the participation ratio with lattice size in 
+models with and without cooperative shielding indicates qualitatively 
+different wavefunction behavior in the post-shielding regime.
+
+
+
+
+
+
+
+\subsection{Spatial structure of the quasi-localized state}
+\label{sec:results_structure}
+
+
+We resolve the spatial structure underlying the small participation
+ratios by examining both representative eigenstates and the site-resolved
+probability density during time evolution. In the probability density heatmaps, brighter colors
+indicate larger probability, while the logarithmic color scale also makes
+weakly populated sites visible. Fig.~\ref{fig:wavepacket_dynamics_1d}
+compares the isotropic and off-diagonal-disorder models in one dimension.
+Panels (a)--(c) show that the small participation ratio of the isotropic model
+does not correspond to confinement around a single spatial center. The
+representative eigenstate in panel (a) consists of a sparse set of dominant 
+peaks at separated sites, with very little probability weight
+between them. It is therefore neither a uniformly extended state nor a
+conventional single-center localized state with a smooth spatially decaying
+envelope. Instead, it exhibits a multicenter structure in which appreciable
+probability is concentrated on a limited set of sites.
+
+Panels (b) and (c) show the corresponding dynamics for $N=500$ and $N=1000$.
+As probability redistributes from the initially occupied site, enhanced
+populations emerge at separated sites and remain visible as persistent
+horizontal traces throughout the rest of the plotted time window. The larger
+lattice demonstrates qualitatively similar spatial distributions. 
+In both cases, the initial site retains the largest
+probability while the remaining weight is shared among a sparse set of
+additional centers rather than forming a broadly populated background. This
+multicenter occupation explains how the wavefunction can extend beyond one
+localization center while maintaining a participation ratio that is small
+relative to the total number of sites. Together with the long-time plateaus
+in Figs.~\ref{fig:survival_probability}(a) and
+\ref{fig:participation_ratio}(a), the persistent spatial pattern supports the
+identification of the isotropic state as quasi-localized rather than either
+conventionally localized or fully delocalized.
+
+Panels (d)--(f) provide the corresponding comparison for one-dimensional
+off-diagonal disorder. The representative eigenstate in panel (d) has weight
+distributed over many sites and lacks the dominant sparse structure of panel
+(a). Similarly, the initially localized wave packet in panels (e) and (f)
+spreads rapidly across a broad range of site indices and develops a dense,
+fluctuating background. Its probability is therefore not restricted to a
+finite set of persistent centers. This spatial evolution is consistent with
+the size-dependent participation ratio in
+Fig.~\ref{fig:participation_ratio}(b) and provides a direct real-space picture
+of delocalization when the model has off-diagonal disorder.
+
+
+
+
+Fig.~\ref{fig:wavepacket_dynamics_2d} extends this spatial analysis to two
+dimensions and reveals the same qualitative distinction between the two
+hopping models. In the isotropic model, the representative eigenstate in
+panel (a) is concentrated in a sparse set of well-separated peaks, with very
+little probability on the remaining sites. The time-evolved probability
+densities in panels (b) and (c) develop a closely related multicenter
+structure, as probability redistributes from the initially occupied site, the
+wavefunction develops enhanced populations at selected sites that persist as
+horizontal traces over the remainder of the plotted time window. 
+The larger lattice size $N=100^2$ displays similar qualitative features. 
+Because the two-dimensional
+lattice is represented by a flattened site index, separations along the
+vertical axis do not directly measure Euclidean distance. Nevertheless, the
+sparsity and temporal persistence of the populated sites show that the
+wavefunction occupies a limited set of centers rather than spreading
+uniformly over the lattice. Together with the small, approximately
+size-independent participation ratio in
+Fig.~\ref{fig:participation_ratio}(c), this behavior provides a direct
+real-space signature of multicenter quasi-localization in two dimensions.
+
+The off-diagonal-disorder model in panels (d)--(f) provides a contrasting
+spatial evolution. Its representative eigenstate is distributed broadly over
+the flattened lattice, without the dominant sparse structure of panel (a),
+and the initially localized wave packet rapidly develops appreciable weight
+across the full range of site indices. The resulting dense,
+fluctuating background differs qualitatively from the persistent multicenter
+traces of the isotropic model and is consistent with the participation ratio
+in Fig.~\ref{fig:participation_ratio}(d), which grows with lattice size. The
+correspondence between Figs.~\ref{fig:wavepacket_dynamics_1d} and
+\ref{fig:wavepacket_dynamics_2d} therefore shows that the multicenter
+structure is not specific to one-dimensional geometry. Instead,
+its persistence in both dimensions, and its absence for off-diagonal
+disorder, associates the quasi-localized states with the the isotropic long-range hopping 
+models which exhibit cooperative shielding.
+
+
+
+
+
+
+
+
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have provided analytical proofs for cooperative shielding in different lattice models. 
+Homogeneous isotropic hopping satisfies both conditions for exact shielding in any
+arbitrary dimension, whereas random off-diagonal hopping
+does not. Our numerical results further separate the duration of shielding from the
+long-time spatial extent of the wavefunction. In finite one- and
+two-dimensional isotropic lattices, the full dynamics eventually depart from
+their short-range counterpart, yet an initially localized excitation retains
+substantial memory of its starting site. Its participation ratio approaches a
+small, approximately lattice size independent value, and the remaining probability is
+concentrated on a sparse set of separated sites. This multicenter
+quasi-localized state remains stationary over all simulated times, extending
+to $t/t_0=10^{12}$. By contrast, random off-diagonal hopping produces rapid,
+lattice wide spreading.
+
+These findings establish multicenter quasi-localization as a distinct
+post-shielding regime in the finite lattices studied here. Confirming its
+behavior in the large lattice limit and infinite time limits will require broader
+finite size scaling and complementary spectral diagnostics. It will also be
+important to determine how the regime changes with disorder strength, hopping
+range, dimensionality, and interactions. More generally, our results show
+that highly connected models can retain robust local memory long
+after their shielded dynamics have ended.
+
+
+\begin{acknowledgments}
+Acknowledgments to be added.
+\end{acknowledgments}
+
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{appendix_latex/appendix_shielding_proofs}
+\input{appendix_latex/appendix_large_N_return}
+\input{appendix_latex/appendix_anisotropic}
+
+
+
+\end{document}

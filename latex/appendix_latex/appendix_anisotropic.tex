@@ -1,0 +1,138 @@
+\section{Anisotropic hopping models}
+\label{sec:results_anisotropy}
+
+We consider deterministic anisotropic hopping in two dimensions. For
+sites at positions $\bm{r}_i$ and $\bm{r}_j$, $\theta_{ij}$ is the angle
+of their displacement relative to the $y$ axis, such that
+$\cos\theta_{ij}=(\bm{r}_j-\bm{r}_i)\cdot\hat{\bm{y}}/
+|\bm{r}_j-\bm{r}_i|$. The long-range operator is
+\begin{equation}
+ V_{\mathrm{an}}=\lambda\sum_{1\leq i<j\leq N}
+ \left(\cos^2\theta_{ij}-\frac{1}{2}\right)
+ \left(\ket{i}\bra{j}+\ket{j}\bra{i}\right).
+ \label{eq:anisotropic_hopping}
+\end{equation}
+Its amplitude depends on direction but not on distance, and ranges from
+$-\lambda/2$ to $\lambda/2$. We use $\lambda=1$, with the
+short-range Hamiltonian of Eq.~\eqref{eq:short_range_hamiltonian} unchanged.
+As shown in Appendix~\ref{app:shielding_proofs}, generic anisotropic hopping
+does not satisfy the conditions for exact cooperative shielding. Building on
+the spectral analysis of Cantin \textit{et al.}~\cite{Cantin2018}, we examine
+the dynamics of a wavefunction initially localized on one site.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/anisotropic_model.pdf}
+    \caption{Panel (a) depicts the participation ratio of the
+    Hamiltonian eigenstates for an anisotropic hopping model, as a function of energy for different lattice sizes.
+    Panel (b) shows the survival probability of the initially populated site,
+    and panel (c) shows the participation ratio of the time evolved state.}
+    \label{fig:anisotropic_model}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/heatmap_comparison_2d.pdf}
+    \caption{Comparison of site resolved probability density over time for
+    two-dimensional lattices with $N=50^2$ sites. Panels (a) and (b) show
+    $|\psi_i(t)|^2$ using the flattened site index for homogeneous isotropic
+    hopping and off-diagonal hopping disorder, respectively. Panel (c) shows
+    the full anisotropic heatmap after ordering the individual site rows by
+    $\varphi_j=\theta_{i_0j}-\pi/2$, measured from the initially occupied site
+    $i_0=1250$. The angular axis runs from north ($-\pi/2$) at the top, through
+    horizontal ($0$) at the center, to south ($+\pi/2$) at the bottom. Brighter
+    colors indicate larger probability density.}
+    \label{fig:heatmap_comparison_2d}
+\end{figure*}
+
+Although the hopping remains independent
+of distance, its magnitude and sign depend on the hopping direction. This
+angular dependence breaks the isotropy of the long-range hopping without
+introducing hopping disorder. Fig.~\ref{fig:anisotropic_model} examines the resulting
+spectral and dynamical behavior.
+Panel (a) shows that the anisotropic model is strongly heterogeneous across
+the spectrum. Away from the central energy region, the
+participation ratios are large and increase with lattice size, consistent
+with extended states. Near $E=0$, however, the participation ratios collapse
+to much smaller values and grow far more slowly with lattice size, forming a
+spectrally distinct regime. These central states are therefore possible
+candidates for localized or nonergodic behavior.
+
+The dynamics of a wavefunction initially localized on a single site are,
+nevertheless, dominated by delocalization across the lattice. In panel (b),
+the survival-probability curves for all three lattice sizes decay on nearly
+the same time scale, without the characteristic size-dependent delay seen for
+isotropic hopping. At later times, only a small fraction of the probability
+remains at the initially occupied site, indicating that most of the local
+memory has been lost. Panel (c) provides a complementary perspective where the
+time-dependent participation ratio rises from unity and saturates at a value
+that grows approximately in proportion to the total number of lattice sites.
+The wavefunction therefore occupies an increasingly large set of sites rather
+than remaining confined to a size-independent number of centers.
+Taken together, panels (b) and (c) provide dynamical evidence that the
+anisotropic model does not exhibit the cooperative shielding observed for
+isotropic hopping. The overall delocalizing
+behavior is
+qualitatively consistent with the three-dimensional study of Cantin
+\textit{et al.}~\cite{Cantin2018}, which found that anisotropic long-range
+hopping does not support cooperative shielding and instead produces
+delocalized or nonergodic extended states.
+
+
+Fig.~\ref{fig:heatmap_comparison_2d} compares the long-time spatial dynamics
+of the anisotropic model with the isotropic and off-diagonal-disorder
+models of Sec.~\ref{sec:results_structure}, using the same lattice size. Panel (a) shows the sparse multicenter
+structure of isotropic hopping, which persists well beyond the cooperative
+shielding time, whereas panel (b) shows the dense, broadly populated
+background produced by off-diagonal disorder in the absence of shielding.
+The purpose of the comparison is to determine where the anisotropic dynamics
+in panel (c) lie relative to these two limits. Panels (a) and (b) retain the
+flattened site ordering used in Fig.~\ref{fig:wavepacket_dynamics_2d}. To make
+the directional structure of the anisotropic hopping visible, panel (c)
+instead contains the full set of $50^2$ site probabilities, reordered by the
+angle of the displacement from the initially occupied site $i_0=1250$.
+Specifically, we define the shifted plotting angle
+\begin{equation}
+ \varphi_j=\theta_{i_0j}-\frac{\pi}{2}.
+ \label{eq:heatmap_plotting_angle}
+\end{equation}
+With this convention, a hopping angle towards the $+y$ direction would correspond to
+$\varphi_j=-\pi/2$, a horizontal displacement has $\varphi_j=0$, and a
+displacement in the $-y$ direction would correspond to $\varphi_j=+\pi/2$. Accordingly,
+$-\pi/2$ is placed at the top of panel (c), $0$ at its center, and $+\pi/2$
+at the bottom, matching the intuitive orientation of the lattice. The
+initial site is retained at the central row. Each heatmap row still represents
+the probability $p_j(t)$ of one lattice site where the rows are only permuted. 
+Sites with the same angle are ordered arbitrarily
+within their degenerate group.
+
+Panel (c) reveals an intermediate long-time spatial structure. As in the
+off-diagonal disorder model, probability spreads among sites throughout the
+lattice, consistent with the size dependent participation-ratio plateau in
+Fig.~\ref{fig:anisotropic_model}(c). The anisotropic wavefunction is therefore
+not confined to the small, size-independent set of centers observed for
+isotropic hopping. Its distribution is nevertheless less uniform than
+the diffuse background in panel (b). In the angular ordering, persistent
+horizontal streaks identify individual sites that retain enhanced
+probability, while their vertical placement indicates the direction of their
+displacement from $i_0$. The anisotropic state consequently combines
+lattice-wide delocalization with a long-lived
+preference for particular sites. It is neither the sparse multicenter
+quasi-localized state of panel (a) nor the comparatively featureless
+delocalized state of panel (b).
+One possible origin of this intermediate behavior is the spectral
+heterogeneity identified in Fig.~\ref{fig:anisotropic_model}(a). The extended
+portion of the spectrum can enable hopping throughout the lattice, while
+the low participation states near $E=0$ may contribute to the persistent
+site-selective streaks. Fig.~\ref{fig:heatmap_comparison_2d} is not
+energy resolved, so it does not establish this connection by itself. Further 
+exploration
+would require projecting the evolving state onto selected energy windows.
+Nevertheless, the long-time spatial pattern shows that breaking isotropy does
+more than simply reproduce the broad delocalization caused by random
+hopping. It removes cooperative shielding and finite center
+quasi-localization while preserving spatial correlations in the
+extended wavefunction.
+Deterministic anisotropic hopping therefore yields an intermediate regime,
+with broader spatial spreading than in the isotropic case but stronger
+multi-center localization signatures than for random hopping.
